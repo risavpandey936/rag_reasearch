@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+<div class="profile-wrapper">
+    <div class="profile-card">
+        <div class="profile-header">
+            <div class="avatar-circle">{{ current_user.username[0].upper() }}</div>
+            <h2>{{ current_user.username }}</h2>
+            <p class="role">Researcher</p>
+        </div>
+
+        <div class="profile-details">
+            <div class="detail-item">
+                <span class="label">Email</span>
+                <span class="value">{{ current_user.email }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="label">Member Since</span>
+                <span class="value">{{ current_user.date_created.strftime('%B %d, %Y') }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="label">Documents Processed</span>
+                <span class="value">To be implemented</span> <!-- Placeholder as document tracking is per-user -->
+            </div>
+        </div>
+
+        <div class="profile-actions">
+            <a href="{{ url_for('home') }}" class="btn-secondary">Back to Research</a>
+            <a href="{{ url_for('logout') }}" class="btn-danger">Logout</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
